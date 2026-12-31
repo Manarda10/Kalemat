@@ -1,1158 +1,403 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#090e1b">
-<title>تحدي الكلمات | Word Challenge</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#080e1c">
+<title>تحدي الكلمات</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#090e1b;
-  --panel:#121c30;
-  --panel2:#18263e;
-  --gold:#f3c969;
-  --blue:#4cc9f0;
-  --white:#f5f7ff;
-  --muted:#91a0b9;
-  --green:#48d597;
-  --red:#ff6578;
-}
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-body {
-  margin:0;
-  background:
-    radial-gradient(ellipse at top,#172a48 0%,transparent 55%),
-    var(--bg);
-  color:var(--white);
-  font-family:'Cairo',sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
-  user-select:none;
-}
-
-button {
-  font-family:inherit;
-  cursor:pointer;
-  border:0;
-}
-
-.app {
-  width:100%;
-  max-width:520px;
-  margin:auto;
-  padding:18px 16px 35px;
-  min-height:100vh;
-}
-
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  margin-bottom:24px;
-}
-
-.logo {
-  display:flex;
-  align-items:center;
-  gap:10px;
-}
-
-.logo-icon {
-  width:45px;
-  height:45px;
-  background:linear-gradient(135deg,#f8dc8b,#b78127);
-  border-radius:14px;
-  display:grid;
-  place-items:center;
-  font-size:23px;
-  color:#172033;
-  box-shadow:0 4px 20px #f3c96930;
-}
-
-.logo h1 {
-  font-size:17px;
-  margin:0;
-  font-weight:900;
-}
-
-.logo small {
-  color:var(--muted);
-  font-size:10px;
-  display:block;
-}
-
-.coins {
-  background:var(--panel);
-  border:1px solid #ffffff12;
-  border-radius:30px;
-  padding:8px 13px;
-  color:var(--gold);
-  font-weight:800;
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
-
-.stats {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin-bottom:17px;
-}
-
-.stat {
-  background:linear-gradient(145deg,var(--panel),#101829);
-  border:1px solid #ffffff0d;
-  border-radius:15px;
-  padding:12px 5px;
-  text-align:center;
-}
-
-.stat span {
-  color:var(--muted);
-  font-size:11px;
-  display:block;
-}
-
-.stat strong {
-  font-size:19px;
-  color:var(--gold);
-}
-
-.progress-box {
-  margin-bottom:20px;
-}
-
-.progress-info {
-  display:flex;
-  justify-content:space-between;
-  font-size:12px;
-  color:var(--muted);
-  margin-bottom:8px;
-}
-
-.progress-track {
-  height:7px;
-  background:#25334a;
-  border-radius:20px;
-  overflow:hidden;
-}
-
-.progress-fill {
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,var(--blue),var(--gold));
-  border-radius:20px;
-  transition:width .4s;
-}
-
-.game-card {
-  background:linear-gradient(155deg,#17253d,#101a2d);
-  border:1px solid #ffffff13;
-  border-radius:23px;
-  padding:19px 15px;
-  box-shadow:0 15px 40px #0003;
-}
-
-.level-label {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:15px;
-}
-
-.level-label strong {
-  color:var(--gold);
-  font-size:15px;
-}
-
-.mode {
-  background:#263750;
-  padding:6px 12px;
-  border-radius:20px;
-  color:var(--blue);
-  font-size:11px;
-  font-weight:800;
-}
-
-.question {
-  text-align:center;
-  margin:10px 0 19px;
-}
-
-.question h2 {
-  font-size:20px;
-  margin:0 0 7px;
-}
-
-.question p {
-  color:var(--muted);
-  font-size:13px;
-  margin:0;
-}
-
-.picture {
-  height:160px;
-  border-radius:19px;
-  background:linear-gradient(135deg,#243b59,#14243c);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  font-size:85px;
-  margin-bottom:17px;
-  border:1px solid #ffffff10;
-  box-shadow:inset 0 0 35px #4cc9f015;
-}
-
-.picture.hidden {
-  display:none;
-}
-
-.answer-area {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  min-height:58px;
-  margin-bottom:17px;
-}
-
-.answer-slot {
-  width:43px;
-  height:49px;
-  background:#0d1728;
-  border:1px dashed #526782;
-  border-radius:11px;
-  display:grid;
-  place-items:center;
-  font-size:21px;
-  font-weight:800;
-  color:var(--gold);
-  transition:.2s;
-}
-
-.answer-slot.filled {
-  border:1px solid #eac46c;
-  background:#45391f;
-}
-
-.letters {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:12px 0 19px;
-  min-height:55px;
-}
-
-.letter {
-  width:48px;
-  height:51px;
-  background:linear-gradient(145deg,#263a58,#192b44);
-  border:1px solid #ffffff20;
-  border-bottom:3px solid #080e19;
-  border-radius:12px;
-  color:white;
-  font-size:21px;
-  font-weight:900;
-  transition:transform .12s,background .12s;
-  touch-action:manipulation;
-}
-
-.letter:active {
-  transform:scale(.91);
-}
-
-.letter.used {
-  opacity:.18;
-  pointer-events:none;
-}
-
-.letter.extra {
-  opacity:.2;
-  pointer-events:none;
-}
-
-.actions {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
-.action-btn {
-  background:#263750;
-  color:var(--white);
-  border-radius:12px;
-  padding:10px 3px;
-  font-size:11px;
-  font-weight:800;
-}
-
-.action-btn span {
-  display:block;
-  font-size:19px;
-  margin-bottom:3px;
-}
-
-.action-btn:active,.main-btn:active {
-  transform:scale(.96);
-}
-
-.message {
-  min-height:32px;
-  text-align:center;
-  font-size:13px;
-  font-weight:700;
-  padding-top:10px;
-}
-
-.message.good {color:var(--green)}
-.message.bad {color:var(--red)}
-.message.info {color:var(--gold)}
-
-.bottom-note {
-  text-align:center;
-  color:#687891;
-  font-size:10px;
-  margin-top:20px;
-}
-
-.bottom-note strong {
-  color:var(--gold);
-}
-
-.screen {
-  display:none;
-}
-
-.screen.active {
-  display:block;
-}
-
-.home {
-  text-align:center;
-  padding-top:45px;
-}
-
-.home-icon {
-  width:115px;
-  height:115px;
-  border-radius:32px;
-  background:linear-gradient(145deg,#f6d77f,#ad7626);
-  margin:0 auto 22px;
-  display:grid;
-  place-items:center;
-  font-size:60px;
-  box-shadow:0 15px 45px #d9a83c30;
-}
-
-.home h2 {
-  font-size:30px;
-  margin:0;
-}
-
-.home h2 span {
-  color:var(--gold);
-}
-
-.home p {
-  color:var(--muted);
-  line-height:1.9;
-  font-size:14px;
-}
-
-.main-btn {
-  width:100%;
-  padding:15px;
-  border-radius:14px;
-  font-weight:900;
-  font-size:16px;
-  background:linear-gradient(110deg,#f6d77f,#c18c34);
-  color:#182033;
-  margin-top:18px;
-  transition:.15s;
-}
-
-.secondary-btn {
-  width:100%;
-  background:#1d2c43;
-  color:white;
-  padding:13px;
-  border-radius:13px;
-  margin-top:10px;
-  font-weight:800;
-}
-
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  margin-top:30px;
-}
-
-.feature {
-  background:var(--panel);
-  padding:14px 4px;
-  border-radius:14px;
-  font-size:11px;
-  color:var(--muted);
-}
-
-.feature b {
-  display:block;
-  font-size:24px;
-  margin-bottom:5px;
-}
-
-.overlay {
-  position:fixed;
-  inset:0;
-  background:#000b;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-  z-index:10;
-}
-
-.overlay.show {
-  display:flex;
-}
-
-.modal {
-  width:100%;
-  max-width:390px;
-  background:#17253b;
-  border:1px solid #ffffff20;
-  border-radius:24px;
-  padding:27px 20px;
-  text-align:center;
-  animation:pop .25s ease;
-}
-
-@keyframes pop {
-  from {transform:scale(.8);opacity:0}
-  to {transform:scale(1);opacity:1}
-}
-
-.modal-icon {
-  font-size:55px;
-  margin-bottom:10px;
-}
-
-.modal h2 {
-  color:var(--gold);
-  margin:5px 0;
-}
-
-.modal p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.9;
-}
-
-.modal .main-btn {
-  margin-top:12px;
-}
-
-.hidden {
-  display:none !important;
-}
-
-@media(max-width:360px) {
-  .app {padding:13px 11px}
-  .letter {width:42px;height:47px}
-  .answer-slot {width:37px;height:44px}
-  .picture {height:135px}
-}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+ margin:0;background:#080e1c;color:#fff;
+ font-family:Cairo,Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at top,#192b49,transparent 65%);
+}
+button{font-family:inherit;cursor:pointer;border:0}
+.app{max-width:480px;margin:auto;padding:18px 15px 30px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{background:linear-gradient(135deg,#ffe18b,#b77a25);color:#172137;width:45px;height:45px;border-radius:14px;display:grid;place-items:center;font-size:25px;font-weight:900}
+.brand h1{font-size:17px;margin:0}
+.brand small{color:#91a3bd;font-size:10px}
+.coins{background:#17253b;border:1px solid #ffffff15;border-radius:30px;padding:8px 13px;color:#ffd36d;font-weight:800}
+.screen{display:none}
+.screen.active{display:block}
+.home{text-align:center;padding-top:45px}
+.hero{width:115px;height:115px;margin:auto auto 20px;border-radius:32px;background:linear-gradient(145deg,#ffe18b,#b77a25);display:grid;place-items:center;font-size:60px;box-shadow:0 15px 45px #d9a83c35}
+.home h2{font-size:29px;margin:0}
+.gold{color:#f4cb69}
+.description{color:#a3b1c7;font-size:13px;line-height:2;margin:10px 0 25px}
+.primary,.secondary{width:100%;padding:14px;border-radius:14px;font-weight:900;font-size:15px}
+.primary{background:linear-gradient(110deg,#ffe18b,#c08b35);color:#172137}
+.secondary{background:#1c2d47;color:#fff;margin-top:10px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:30px}
+.feature{background:#152239;border:1px solid #ffffff10;border-radius:14px;padding:14px 3px;color:#aab9cf;font-size:11px}
+.feature b{display:block;font-size:24px;margin-bottom:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:17px}
+.stat{background:#152239;border:1px solid #ffffff12;border-radius:14px;text-align:center;padding:10px 3px}
+.stat small{display:block;color:#9eacc1;font-size:10px}
+.stat strong{font-size:20px;color:#f4cb69}
+.progress-info{display:flex;justify-content:space-between;color:#9eacc1;font-size:11px;margin-bottom:7px}
+.track{height:7px;background:#26364e;border-radius:20px;overflow:hidden;margin-bottom:19px}
+.fill{height:100%;background:linear-gradient(90deg,#42c9ed,#f4cb69);width:0%;transition:.3s}
+.card{background:linear-gradient(150deg,#192943,#111d31);border:1px solid #ffffff15;border-radius:22px;padding:17px 13px;box-shadow:0 15px 35px #0003}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.level{color:#f4cb69;font-weight:900;font-size:14px}
+.mode{font-size:10px;color:#50ccef;background:#243a55;border-radius:20px;padding:7px 10px}
+.question{text-align:center;margin:8px 0 18px}
+.question h2{font-size:19px;margin:0 0 5px}
+.question p{font-size:12px;color:#9eacc1;margin:0;line-height:1.8}
+.picture{height:150px;background:#20344f;border-radius:17px;display:grid;place-items:center;font-size:82px;margin-bottom:15px}
+.picture.hide{display:none}
+.answer{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:50px;margin:10px 0 18px}
+.slot{width:42px;height:48px;border-radius:10px;background:#0c1729;border:1px dashed #63758e;color:#ffd36d;font-size:20px;font-weight:900}
+.slot.filled{background:#40351f;border:1px solid #e5be61}
+.letters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;min-height:52px;margin-bottom:18px}
+.letter{width:46px;height:49px;border-radius:11px;background:linear-gradient(145deg,#304966,#1c304a);color:white;font-size:21px;font-weight:900;border-bottom:3px solid #080e1c}
+.letter:active{transform:scale(.92)}
+.letter.used{opacity:.15;pointer-events:none}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.action{background:#253750;color:white;border-radius:11px;padding:9px 2px;font-size:10px;font-weight:800}
+.action span{display:block;font-size:19px}
+.message{text-align:center;min-height:36px;padding:9px 0;font-size:12px;font-weight:800}
+.good{color:#48d597}.bad{color:#ff7180}
+footer{text-align:center;color:#73849e;font-size:10px;margin-top:22px}
+footer b{color:#e9c36b}
+.overlay{display:none;position:fixed;inset:0;background:#000c;z-index:5;align-items:center;justify-content:center;padding:20px}
+.overlay.show{display:flex}
+.modal{background:#192943;border:1px solid #ffffff20;border-radius:23px;padding:25px 18px;width:100%;max-width:370px;text-align:center}
+.modal .emoji{font-size:52px}
+.modal h2{color:#f4cb69}
+.modal p{color:#aab8cc;font-size:13px;line-height:1.9}
+@media(max-width:350px){.app{padding:12px 9px}.letter{width:40px}.slot{width:36px}}
 </style>
 </head>
-
 <body>
-
 <div class="app">
 
 <header>
-  <div class="logo">
-    <div class="logo-icon">ع</div>
-    <div>
-      <h1>تحدّي الكلمات</h1>
-      <small>WORD CHALLENGE</small>
-    </div>
-  </div>
-  <div class="coins">🪙 <span id="coins">30</span></div>
+ <div class="brand">
+  <div class="brand-icon">ع</div>
+  <div><h1>تحدي الكلمات</h1><small>WORD CHALLENGE</small></div>
+ </div>
+ <div class="coins">🪙 <span id="coins">30</span></div>
 </header>
 
-<!-- الصفحة الرئيسية -->
 <section id="home" class="screen active">
-  <div class="home">
-    <div class="home-icon">🧠</div>
-    <h2>تحدّى <span>ذكاءك!</span></h2>
-    <p>
-      اكتشف الكلمات، حل الألغاز، وتعرّف على الصور.
-      هل تستطيع اجتياز جميع المراحل؟
-    </p>
-
-    <button class="main-btn" onclick="startGame()">▶ ابدأ اللعب</button>
-    <button class="secondary-btn" onclick="showStats()">🏆 إحصائياتي</button>
-
-    <div class="features">
-      <div class="feature"><b>🔤</b>تكوين الكلمات</div>
-      <div class="feature"><b>🖼️</b>تحدي الصور</div>
-      <div class="feature"><b>💡</b>حل الألغاز</div>
-    </div>
+ <div class="home">
+  <div class="hero">🧠</div>
+  <h2>تحدّى <span class="gold">ذكاءك!</span></h2>
+  <p class="description">اكتشف الكلمات وحل الألغاز وتعرّف على الصور.<br>هل تستطيع الوصول إلى نهاية التحدي؟</p>
+  <button class="primary" onclick="startGame()">▶ ابدأ اللعب</button>
+  <button class="secondary" onclick="showStats()">🏆 إحصائياتي</button>
+  <div class="features">
+   <div class="feature"><b>🔤</b>تكوين الكلمات</div>
+   <div class="feature"><b>🖼️</b>تحدي الصور</div>
+   <div class="feature"><b>💡</b>الألغاز</div>
   </div>
+ </div>
 </section>
 
-<!-- صفحة اللعب -->
 <section id="game" class="screen">
-
-  <div class="stats">
-    <div class="stat">
-      <span>المرحلة</span>
-      <strong id="level">1</strong>
-    </div>
-    <div class="stat">
-      <span>النقاط</span>
-      <strong id="score">0</strong>
-    </div>
-    <div class="stat">
-      <span>الإجابات الصحيحة</span>
-      <strong id="correct">0</strong>
-    </div>
+ <div class="stats">
+  <div class="stat"><small>المرحلة</small><strong id="level">1</strong></div>
+  <div class="stat"><small>النقاط</small><strong id="score">0</strong></div>
+  <div class="stat"><small>الإجابات</small><strong id="correct">0</strong></div>
+ </div>
+ <div class="progress-info"><span>تقدمك</span><span id="progressText">1 / 30</span></div>
+ <div class="track"><div class="fill" id="progress"></div></div>
+ <div class="card">
+  <div class="card-top"><span class="level" id="levelTitle">المرحلة 1</span><span class="mode" id="mode">🔤 تكوين الكلمات</span></div>
+  <div class="question"><h2 id="question">كوّن الكلمة</h2><p id="hint">رتب الأحرف لتكتشف الكلمة</p></div>
+  <div class="picture hide" id="picture"></div>
+  <div class="answer" id="answer"></div>
+  <div class="letters" id="letters"></div>
+  <div class="actions">
+   <button class="action" onclick="useHint('letter')"><span>🔎</span>كشف حرف<br>5 🪙</button>
+   <button class="action" onclick="useHint('remove')"><span>✂️</span>حذف الزائد<br>4 🪙</button>
+   <button class="action" onclick="useHint('answer')"><span>💡</span>كشف الحل<br>10 🪙</button>
   </div>
-
-  <div class="progress-box">
-    <div class="progress-info">
-      <span>تقدمك في اللعبة</span>
-      <span id="progressText">1 / 30</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progress"></div>
-    </div>
-  </div>
-
-  <div class="game-card">
-
-    <div class="level-label">
-      <strong id="levelTitle">المرحلة 1</strong>
-      <span class="mode" id="mode">🔤 تكوين الكلمات</span>
-    </div>
-
-    <div class="question">
-      <h2 id="question">كوّن الكلمة الصحيحة</h2>
-      <p id="hint">رتب الأحرف لتكتشف الكلمة</p>
-    </div>
-
-    <div class="picture" id="picture">🌳</div>
-
-    <div class="answer-area" id="answer"></div>
-
-    <div class="letters" id="letters"></div>
-
-    <div class="actions">
-      <button class="action-btn" onclick="useHint('letter')">
-        <span>🔎</span>كشف حرف
-        <small>5 🪙</small>
-      </button>
-      <button class="action-btn" onclick="useHint('remove')">
-        <span>✂️</span>حذف الزائد
-        <small>4 🪙</small>
-      </button>
-      <button class="action-btn" onclick="useHint('answer')">
-        <span>💡</span>كشف الحل
-        <small>10 🪙</small>
-      </button>
-    </div>
-
-    <div class="message" id="message"></div>
-
-    <button class="secondary-btn" onclick="backHome()">🏠 القائمة الرئيسية</button>
-
-  </div>
+  <div class="message" id="message"></div>
+  <button class="secondary" onclick="backHome()">🏠 القائمة الرئيسية</button>
+ </div>
 </section>
 
-<!-- الإحصائيات -->
 <section id="statsScreen" class="screen">
-  <div class="home">
-    <div class="home-icon">🏆</div>
-    <h2>إنجازاتك</h2>
-    <p>تابع تقدمك في عالم الكلمات.</p>
-    <div class="stats">
-      <div class="stat">
-        <span>النقاط</span>
-        <strong id="statScore">0</strong>
-      </div>
-      <div class="stat">
-        <span>العملات</span>
-        <strong id="statCoins">30</strong>
-      </div>
-      <div class="stat">
-        <span>المراحل</span>
-        <strong id="statLevel">1</strong>
-      </div>
-    </div>
-    <button class="main-btn" onclick="backHome()">العودة للرئيسية</button>
+ <div class="home">
+  <div class="hero">🏆</div>
+  <h2>إنجازاتك</h2>
+  <p class="description">هذه حصيلة مغامرتك في عالم الكلمات.</p>
+  <div class="stats">
+   <div class="stat"><small>النقاط</small><strong id="statScore">0</strong></div>
+   <div class="stat"><small>العملات</small><strong id="statCoins">30</strong></div>
+   <div class="stat"><small>المرحلة</small><strong id="statLevel">1</strong></div>
   </div>
+  <button class="primary" onclick="backHome()">العودة للرئيسية</button>
+ </div>
 </section>
 
-<div class="bottom-note">
-  تصميم وتطوير <strong>Eng. Mhd Manar Al-Daya</strong>
-  <br>© 2026 Word Challenge
+<footer>تصميم وتطوير <b>Eng. Mhd Manar Al-Daya</b><br>© 2026 Word Challenge</footer>
 </div>
 
-</div>
-
-<!-- نافذة الفوز -->
 <div class="overlay" id="winOverlay">
-  <div class="modal">
-    <div class="modal-icon">🎉</div>
-    <h2>إجابة صحيحة!</h2>
-    <p id="winText">أحسنت! حصلت على 10 نقاط.</p>
-    <button class="main-btn" onclick="nextLevel()">المرحلة التالية ←</button>
-  </div>
+ <div class="modal">
+  <div class="emoji">🎉</div><h2>إجابة صحيحة!</h2>
+  <p id="winText">أحسنت!</p>
+  <button class="primary" onclick="nextLevel()">المرحلة التالية ←</button>
+ </div>
 </div>
 
-<!-- نافذة انتهاء اللعبة -->
 <div class="overlay" id="endOverlay">
-  <div class="modal">
-    <div class="modal-icon">🏆</div>
-    <h2>بطل الكلمات!</h2>
-    <p>لقد أكملت جميع المراحل المتاحة. يمكنك إعادة اللعب وتحسين نتيجتك.</p>
-    <button class="main-btn" onclick="restartGame()">العب من جديد</button>
-    <button class="secondary-btn" onclick="backHome()">القائمة الرئيسية</button>
-  </div>
+ <div class="modal">
+  <div class="emoji">🏆</div><h2>أنت بطل الكلمات!</h2>
+  <p>لقد أنهيت جميع المراحل. إنجاز رائع!</p>
+  <button class="primary" onclick="restartGame()">العب من جديد</button>
+  <button class="secondary" onclick="backHome()">الرئيسية</button>
+ </div>
 </div>
 
-<!-- نافذة الرسالة -->
 <div class="overlay" id="infoOverlay">
-  <div class="modal">
-    <div class="modal-icon" id="infoIcon">💡</div>
-    <h2 id="infoTitle">معلومة</h2>
-    <p id="infoText"></p>
-    <button class="main-btn" onclick="closeInfo()">حسناً</button>
-  </div>
+ <div class="modal">
+  <div class="emoji" id="infoIcon">💡</div>
+  <h2 id="infoTitle">معلومة</h2>
+  <p id="infoText"></p>
+  <button class="primary" onclick="closeInfo()">حسناً</button>
+ </div>
 </div>
 
 <script>
-
-// ================================
-// بيانات المراحل
-// ================================
-
-const levels = [
-  {word:"تفاحة",type:"letters",hint:"فاكهة حمراء أو خضراء",emoji:"🍎"},
-  {word:"قمر",type:"image",hint:"ما اسم هذا الجرم السماوي؟",emoji:"🌙"},
-  {word:"مدرسة",type:"riddle",hint:"مكان نذهب إليه لنتعلم ونقرأ ونكتب",emoji:"🏫"},
-  {word:"أسد",type:"letters",hint:"ملك الغابة",emoji:"🦁"},
-  {word:"ساعة",type:"image",hint:"ما اسم هذا الشيء؟",emoji:"⌚"},
-  {word:"مفتاح",type:"riddle",hint:"شيء نستخدمه لفتح الأبواب",emoji:"🔑"},
-  {word:"سيارة",type:"letters",hint:"وسيلة نقل لها أربع عجلات",emoji:"🚗"},
-  {word:"شمس",type:"image",hint:"ما اسم هذا الجرم؟",emoji:"☀️"},
-  {word:"بحر",type:"riddle",hint:"مساحة واسعة من المياه المالحة",emoji:"🌊"},
-  {word:"كتاب",type:"letters",hint:"نقرأ فيه القصص والمعلومات",emoji:"📚"},
-  {word:"فراشة",type:"image",hint:"حشرة جميلة لها أجنحة ملونة",emoji:"🦋"},
-  {word:"طبيب",type:"riddle",hint:"شخص يعالج المرضى",emoji:"👨‍⚕️"},
-  {word:"موز",type:"letters",hint:"فاكهة صفراء يحبها القرد",emoji:"🍌"},
-  {word:"طائرة",type:"image",hint:"ما اسم وسيلة النقل هذه؟",emoji:"✈️"},
-  {word:"نحلة",type:"riddle",hint:"حشرة تصنع العسل",emoji:"🐝"},
-  {word:"حصان",type:"letters",hint:"حيوان نركبه ويجري بسرعة",emoji:"🐎"},
-  {word:"بيت",type:"image",hint:"ما اسم هذا المكان؟",emoji:"🏠"},
-  {word:"نجوم",type:"riddle",hint:"نراها تلمع في السماء ليلاً",emoji:"⭐"},
-  {word:"برتقال",type:"letters",hint:"فاكهة برتقالية اللون",emoji:"🍊"},
-  {word:"سمكة",type:"image",hint:"حيوان يعيش في الماء",emoji:"🐟"},
-  {word:"مظلة",type:"riddle",hint:"نحملها فوق رؤوسنا عند المطر",emoji:"☂️"},
-  {word:"قلم",type:"letters",hint:"نستخدمه للكتابة",emoji:"✏️"},
-  {word:"جمل",type:"image",hint:"سفينة الصحراء",emoji:"🐪"},
-  {word:"ثلج",type:"riddle",hint:"ماء متجمد أبيض وبارد",emoji:"❄️"},
-  {word:"هاتف",type:"letters",hint:"نستخدمه للاتصال بالآخرين",emoji:"📱"},
-  {word:"طبل",type:"image",hint:"آلة موسيقية نضرب عليها",emoji:"🥁"},
-  {word:"مكتبة",type:"riddle",hint:"مكان نجد فيه الكثير من الكتب",emoji:"📖"},
-  {word:"عنب",type:"letters",hint:"فاكهة تأتي على شكل عناقيد",emoji:"🍇"},
-  {word:"أرنب",type:"image",hint:"حيوان له أذنان طويلتان",emoji:"🐰"},
-  {word:"مصباح",type:"riddle",hint:"شيء ينير الغرفة في الظلام",emoji:"💡"}
+const levels=[
+["تفاحة","letters","فاكهة حمراء أو خضراء","🍎"],
+["قمر","image","ما اسم هذا الجرم السماوي؟","🌙"],
+["مدرسة","riddle","مكان نذهب إليه لنتعلم ونقرأ ونكتب","🏫"],
+["أسد","letters","ملك الغابة","🦁"],
+["ساعة","image","ما اسم هذا الشيء؟","⌚"],
+["مفتاح","riddle","شيء نستخدمه لفتح الأبواب","🔑"],
+["سيارة","letters","وسيلة نقل لها أربع عجلات","🚗"],
+["شمس","image","ما اسم هذا الجرم؟","☀️"],
+["بحر","riddle","مساحة واسعة من المياه المالحة","🌊"],
+["كتاب","letters","نقرأ فيه القصص والمعلومات","📚"],
+["فراشة","image","حشرة جميلة لها أجنحة ملونة","🦋"],
+["طبيب","riddle","شخص يعالج المرضى","👨‍⚕️"],
+["موز","letters","فاكهة صفراء يحبها القرد","🍌"],
+["طائرة","image","ما اسم وسيلة النقل هذه؟","✈️"],
+["نحلة","riddle","حشرة تصنع العسل","🐝"],
+["حصان","letters","حيوان نركبه ويجري بسرعة","🐎"],
+["بيت","image","ما اسم هذا المكان؟","🏠"],
+["نجوم","riddle","نراها تلمع في السماء ليلاً","⭐"],
+["برتقال","letters","فاكهة برتقالية اللون","🍊"],
+["سمكة","image","حيوان يعيش في الماء","🐟"],
+["مظلة","riddle","نحملها فوق رؤوسنا عند المطر","☂️"],
+["قلم","letters","نستخدمه للكتابة","✏️"],
+["جمل","image","سفينة الصحراء","🐪"],
+["ثلج","riddle","ماء متجمد أبيض وبارد","❄️"],
+["هاتف","letters","نستخدمه للاتصال بالآخرين","📱"],
+["طبل","image","آلة موسيقية نضرب عليها","🥁"],
+["مكتبة","riddle","مكان نجد فيه الكثير من الكتب","📖"],
+["عنب","letters","فاكهة تأتي على شكل عناقيد","🍇"],
+["أرنب","image","حيوان له أذنان طويلتان","🐰"],
+["مصباح","riddle","شيء ينير الغرفة في الظلام","💡"]
 ];
 
-// ================================
-// حالة اللعبة والحفظ
-// ================================
+const KEY="kalemat_game_v2";
+let data={level:0,score:0,coins:30,correct:0};
+try{
+ const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+ if(saved)data={...data,...saved};
+}catch(e){}
 
-const SAVE_KEY = "wordChallengeManar_v1";
+let tiles=[],selected=[],answered=false;
 
-let saved = {};
-
-try {
-  saved = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
-} catch(e) {
-  saved = {};
+const $=id=>document.getElementById(id);
+const save=()=>{
+ try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){}
+};
+function updateCoins(){$("coins").textContent=data.coins}
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+ $(id).classList.add("active");
 }
-
-let current = Math.min(Math.max(Number(saved.current) || 0,0),levels.length);
-let score = Math.max(0,Number(saved.score) || 0);
-let coins = Math.max(0,Number(saved.coins ?? 30) || 0);
-let correct = Math.max(0,Number(saved.correct) || 0);
-let selected = [];
-let tiles = [];
-let answered = false;
-let soundEnabled = true;
-
-function save() {
-  try {
-    localStorage.setItem(SAVE_KEY,JSON.stringify({
-      current,score,coins,correct
-    }));
-  } catch(e) {}
+function startGame(){
+ if(data.level>=levels.length)data.level=0;
+ showScreen("game");
+ loadLevel();
 }
+function backHome(){
+ closeOverlays();
+ showScreen("home");
+ updateCoins();
+}
+function showStats(){
+ $("statScore").textContent=data.score;
+ $("statCoins").textContent=data.coins;
+ $("statLevel").textContent=Math.min(data.level+1,levels.length);
+ showScreen("statsScreen");
+}
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function loadLevel(){
+ if(data.level>=levels.length){
+  $("endOverlay").classList.add("show");return;
+ }
+ answered=false;selected=[];
+ const [word,type,hint,emoji]=levels[data.level];
+ $("level").textContent=data.level+1;
+ $("levelTitle").textContent="المرحلة "+(data.level+1);
+ $("score").textContent=data.score;
+ $("correct").textContent=data.correct;
+ $("progressText").textContent=(data.level+1)+" / "+levels.length;
+ $("progress").style.width=((data.level+1)/levels.length*100)+"%";
+ $("mode").textContent={letters:"🔤 تكوين الكلمات",image:"🖼️ تحدي الصور",riddle:"💡 الألغاز"}[type];
+ $("question").textContent={letters:"كوّن الكلمة الصحيحة",image:"اكتشف الكلمة من الصورة",riddle:"هل تستطيع حل اللغز؟"}[type];
+ $("hint").textContent=hint;
+ $("picture").textContent=emoji;
+ $("picture").classList.toggle("hide",type==="letters");
+ $("message").textContent="";
+ $("message").className="message";
 
-// ================================
-// التنقل بين الصفحات
-// ================================
+ let original=Array.from(word);
+ let extras=["ا","م","ن","ر","س","ل","ب","ت","ك","و","ي"];
+ let extra=[];
+ for(let i=0;i<Math.min(3,word.length);i++){
+  extra.push(extras[Math.floor(Math.random()*extras.length)]);
+ }
+ tiles=shuffle([...original,...extra]).map((letter,id)=>({letter,id,used:false}));
+ render();
+ updateCoins();save();
+}
+function render(){
+ $("answer").innerHTML="";
+ let word=Array.from(levels[data.level][0]);
+ for(let i=0;i<word.length;i++){
+  let b=document.createElement("button");
+  b.className="slot";
+  let id=selected[i];
+  if(id!==undefined){
+   b.textContent=tiles[id].letter;
+   b.classList.add("filled");
+   b.onclick=()=>removeLetter(i);
+  }
+  $("answer").appendChild(b);
+ }
+ $("letters").innerHTML="";
+ tiles.forEach(t=>{
+  let b=document.createElement("button");
+  b.className="letter"+(t.used?" used":"");
+  b.textContent=t.letter;
+  b.onclick=()=>choose(t.id);
+  $("letters").appendChild(b);
+ });
+}
+function choose(id){
+ if(answered)return;
+ let t=tiles.find(x=>x.id===id);
+ if(!t||t.used)return;
+ if(selected.length>=Array.from(levels[data.level][0]).length)return;
+ t.used=true;selected.push(id);render();
+ if(selected.length===Array.from(levels[data.level][0]).length)check();
+}
+function removeLetter(index){
+ if(answered)return;
+ let id=selected[index];
+ tiles.find(t=>t.id===id).used=false;
+ selected.splice(index,1);render();
+}
+function normalize(s){
+ return s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/ؤ/g,"و").replace(/ئ/g,"ي").replace(/\s/g,"");
+}
+function check(){
+ let answer=selected.map(id=>tiles.find(t=>t.id===id).letter).join("");
+ if(normalize(answer)===normalize(levels[data.level][0]))win();
+ else{
+  $("message").textContent="❌ حاول مرة ثانية!";
+  $("message").className="message bad";
+  setTimeout(()=>{
+   if(answered)return;
+   selected.forEach(id=>tiles.find(t=>t.id===id).used=false);
+   selected=[];render();
+  },650);
+ }
+}
+function win(){
+ if(answered)return;
+ answered=true;
+ let points=10+Math.min(data.level,10);
+ data.score+=points;data.correct++;data.coins+=3;
+ $("winText").textContent="أحسنت! اكتشفت كلمة "+levels[data.level][0]+" وحصلت على "+points+" نقاط و3 عملات.";
+ $("score").textContent=data.score;
+ $("correct").textContent=data.correct;
+ updateCoins();save();
+ $("winOverlay").classList.add("show");
+}
+function nextLevel(){
+ $("winOverlay").classList.remove("show");
+ data.level++;save();
+ if(data.level>=levels.length){$("endOverlay").classList.add("show");return}
+ loadLevel();
+}
+function restartGame(){
+ data.level=0;data.score=0;data.correct=0;
+ save();closeOverlays();startGame();
+}
+function useHint(type){
+ if(answered)return;
+ let cost={letter:5,remove:4,answer:10}[type];
+ if(data.coins<cost){
+  info("🪙","عملات غير كافية","أكمل المراحل لتحصل على المزيد من العملات.");return;
+ }
+ const word=Array.from(levels[data.level][0]);
+ if(type==="letter"&&selected.length>=word.length)return;
+ data.coins-=cost;updateCoins();save();
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(s=>{
-    s.classList.remove("active");
+ if(type==="letter"){
+  let needed=word[selected.length];
+  let t=tiles.find(x=>!x.used&&x.letter===needed);
+  if(t)choose(t.id);
+ }
+ if(type==="remove"){
+  let remaining=[...word];
+  selected.forEach(id=>{
+   let i=remaining.indexOf(tiles[id].letter);
+   if(i!==-1)remaining.splice(i,1);
   });
-  document.getElementById(id).classList.add("active");
-}
-
-function startGame() {
-  if(current >= levels.length) {
-    current = 0;
-    save();
-  }
-  showScreen("game");
-  loadLevel();
-}
-
-function backHome() {
-  closeOverlays();
-  showScreen("home");
-  updateHeader();
-}
-
-function showStats() {
-  document.getElementById("statScore").textContent = score;
-  document.getElementById("statCoins").textContent = coins;
-  document.getElementById("statLevel").textContent =
-    Math.min(current+1,levels.length);
-  showScreen("statsScreen");
-}
-
-function updateHeader() {
-  document.getElementById("coins").textContent = coins;
-}
-
-// ================================
-// تجهيز المرحلة
-// ================================
-
-function loadLevel() {
-  if(current >= levels.length) {
-    document.getElementById("endOverlay").classList.add("show");
-    return;
-  }
-
-  answered = false;
-  selected = [];
-
-  const data = levels[current];
-
-  document.getElementById("level").textContent = current+1;
-  document.getElementById("levelTitle").textContent =
-    "المرحلة " + (current+1);
-
-  document.getElementById("score").textContent = score;
-  document.getElementById("correct").textContent = correct;
-
-  document.getElementById("progressText").textContent =
-    (current+1) + " / " + levels.length;
-
-  document.getElementById("progress").style.width =
-    ((current+1)/levels.length*100) + "%";
-
-  const types = {
-    letters:"🔤 تكوين الكلمات",
-    image:"🖼️ تحدي الصور",
-    riddle:"💡 الألغاز"
-  };
-
-  document.getElementById("mode").textContent = types[data.type];
-  document.getElementById("hint").textContent = data.hint;
-
-  const question = {
-    letters:"كوّن الكلمة الصحيحة",
-    image:"اكتشف الكلمة من الصورة",
-    riddle:"هل تستطيع حل اللغز؟"
-  };
-
-  document.getElementById("question").textContent =
-    question[data.type];
-
-  const picture = document.getElementById("picture");
-
-  picture.textContent = data.emoji;
-  picture.classList.toggle("hidden",data.type==="letters");
-
-  document.getElementById("message").textContent = "";
-  document.getElementById("message").className = "message";
-
-  createLetters(data.word);
-
-  renderAnswer();
-  renderLetters();
-  updateHeader();
-  save();
-}
-
-// ================================
-// توليد الأحرف
-// ================================
-
-function randomize(array) {
-  let result = [...array];
-
-  for(let i=result.length-1;i>0;i--) {
-    const j = Math.floor(Math.random()*(i+1));
-    [result[i],result[j]] = [result[j],result[i]];
-  }
-
-  return result;
-}
-
-function createLetters(word) {
-  const original = Array.from(word);
-  const extras = ["ا","م","ن","ر","س","ل","ب","ت","ك","و"];
-
-  let extraCount = word.length >= 6 ? 2 : 3;
-
-  let extraLetters = [];
-
-  while(extraLetters.length < extraCount) {
-    let letter = extras[Math.floor(Math.random()*extras.length)];
-
-    if(!original.includes(letter) || Math.random()>.6) {
-      extraLetters.push(letter);
-    }
-  }
-
-  tiles = randomize([
-    ...original,
-    ...extraLetters
-  ]).map((letter,index)=>({
-    id:index,
-    letter,
-    used:false
-  }));
-}
-
-// ================================
-// عرض الأحرف والإجابة
-// ================================
-
-function renderAnswer() {
-  const answer = document.getElementById("answer");
-  answer.innerHTML = "";
-
-  const word = Array.from(levels[current].word);
-
-  for(let i=0;i<word.length;i++) {
-    const slot = document.createElement("button");
-    slot.type = "button";
-    slot.className = "answer-slot";
-
-    const selectedTile = selected[i];
-
-    if(selectedTile !== undefined) {
-      slot.textContent = tiles[selectedTile].letter;
-      slot.classList.add("filled");
-
-      slot.onclick = ()=>removeLetter(i);
-    } else {
-      slot.textContent = "";
-    }
-
-    answer.appendChild(slot);
-  }
-}
-
-function renderLetters() {
-  const area = document.getElementById("letters");
-  area.innerHTML = "";
-
-  tiles.forEach(tile=>{
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "letter";
-
-    btn.textContent = tile.letter;
-
-    if(tile.used) btn.classList.add("used");
-
-    btn.onclick = ()=>selectLetter(tile.id);
-
-    area.appendChild(btn);
+  tiles.forEach(t=>{
+   if(!t.used){
+    let i=remaining.indexOf(t.letter);
+    if(i!==-1)remaining.splice(i,1);
+    else t.used=true;
+   }
   });
-}
-
-function selectLetter(id) {
-  if(answered) return;
-
-  const tile = tiles.find(t=>t.id===id);
-
-  if(!tile || tile.used) return;
-
-  const word = Array.from(levels[current].word);
-
-  if(selected.length >= word.length) return;
-
-  tile.used = true;
-  selected.push(id);
-
-  renderAnswer();
-  renderLetters();
-
-  if(selected.length === word.length) {
-    checkAnswer();
-  }
-}
-
-function removeLetter(index) {
-  if(answered) return;
-
-  const id = selected[index];
-
-  if(id === undefined) return;
-
-  tiles.find(t=>t.id===id).used = false;
-  selected.splice(index,1);
-
-  renderAnswer();
-  renderLetters();
-}
-
-// ================================
-// التحقق من الإجابة
-// ================================
-
-function normalize(text) {
-  return text
-    .replace(/[أإآ]/g,"ا")
-    .replace(/ة/g,"ه")
-    .replace(/ى/g,"ي")
-    .replace(/ئ/g,"ي")
-    .replace(/ؤ/g,"و")
-    .replace(/\s/g,"");
-}
-
-function checkAnswer() {
-  const answer = selected.map(id=>
-    tiles.find(t=>t.id===id).letter
-  ).join("");
-
-  const target = levels[current].word;
-
-  if(normalize(answer) === normalize(target)) {
-    winLevel();
-  } else {
-    const msg = document.getElementById("message");
-    msg.textContent = "❌ حاول مرة ثانية!";
-    msg.className = "message bad";
-
-    setTimeout(()=>{
-      if(!answered) {
-        selected.forEach(id=>{
-          tiles.find(t=>t.id===id).used = false;
-        });
-
-        selected = [];
-        renderAnswer();
-        renderLetters();
-      }
-    },650);
-  }
-}
-
-// ================================
-// الفوز والانتقال
-// ================================
-
-function winLevel() {
-  if(answered) return;
-
-  answered = true;
-
-  const gained = 10 + Math.min(current,10);
-
-  score += gained;
-  correct++;
-  coins += 3;
-
-  document.getElementById("score").textContent = score;
-  document.getElementById("correct").textContent = correct;
-  document.getElementById("coins").textContent = coins;
-
-  document.getElementById("winText").textContent =
-    "أحسنت! لقد اكتشفت كلمة " +
-    levels[current].word +
-    " وحصلت على " + gained + " نقاط و3 عملات ذهبية.";
-
-  save();
-
-  document.getElementById("winOverlay").classList.add("show");
-}
-
-function nextLevel() {
-  document.getElementById("winOverlay").classList.remove("show");
-
-  current++;
-
-  save();
-
-  if(current >= levels.length) {
-    document.getElementById("endOverlay").classList.add("show");
-    return;
-  }
-
-  loadLevel();
-}
-
-function restartGame() {
-  current = 0;
-  score = 0;
-  correct = 0;
-
-  save();
-
-  closeOverlays();
-  startGame();
-}
-
-// ================================
-// وسائل المساعدة
-// ================================
-
-function useHint(type) {
-  if(answered) return;
-
-  const costs = {
-    letter:5,
-    remove:4,
-    answer:10
-  };
-
-  if(coins < costs[type]) {
-    showInfo("🪙","عملات غير كافية",
-      "لا تملك عملات كافية لاستخدام هذه المساعدة. أكمل المراحل لتحصل على المزيد.");
-    return;
-  }
-
-  coins -= costs[type];
-
-  const word = Array.from(levels[current].word);
-
-  if(type === "letter") {
-    let index = selected.length;
-
-    if(index >= word.length) {
-      coins += costs[type];
-      return;
-    }
-
-    const needed = word[index];
-
-    const tile = tiles.find(t=>
-      !t.used && t.letter===needed
-    );
-
-    if(tile) {
-      selectLetter(tile.id);
-    }
-
-  } else if(type === "remove") {
-    let remaining = [...word];
-
-    selected.forEach(id=>{
-      const letter = tiles.find(t=>t.id===id).letter;
-      const index = remaining.indexOf(letter);
-      if(index!==-1) remaining.splice(index,1);
-    });
-
-    tiles.forEach(tile=>{
-      if(!tile.used) {
-        const index = remaining.indexOf(tile.letter);
-
-        if(index !== -1) {
-          remaining.splice(index,1);
-        } else {
-          tile.used = true;
-          tile.extra = true;
-        }
-      }
-    });
-
-    renderLetters();
-
-  } else if(type === "answer") {
-    selected = [];
-
-    tiles.forEach(t=>t.used=false);
-
-    word.forEach(letter=>{
-      const tile = tiles.find(t=>
-        !t.used && t.letter===letter
-      );
-
-      if(tile) {
-        tile.used=true;
-        selected.push(tile.id);
-      }
-    });
-
-    renderAnswer();
-    renderLetters();
-    winLevel();
-  }
-
-  updateHeader();
-  save();
-}
-
-// ================================
-// النوافذ
-// ================================
-
-function showInfo(icon,title,text) {
-  document.getElementById("infoIcon").textContent=icon;
-  document.getElementById("infoTitle").textContent=title;
-  document.getElementById("infoText").textContent=text;
-  document.getElementById("infoOverlay").classList.add("show");
-}
-
-function closeInfo() {
-  document.getElementById("infoOverlay").classList.remove("show");
-}
-
-function closeOverlays() {
-  document.querySelectorAll(".overlay").forEach(o=>{
-    o.classList.remove("show");
+  render();
+ }
+ if(type==="answer"){
+  selected=[];tiles.forEach(t=>t.used=false);
+  word.forEach(letter=>{
+   let t=tiles.find(x=>!x.used&&x.letter===letter);
+   if(t){t.used=true;selected.push(t.id)}
   });
+  render();win();
+ }
 }
-
-// ================================
-// بدء اللعبة
-// ================================
-
-updateHeader();
-
+function info(icon,title,text){
+ $("infoIcon").textContent=icon;
+ $("infoTitle").textContent=title;
+ $("infoText").textContent=text;
+ $("infoOverlay").classList.add("show");
+}
+function closeInfo(){$("infoOverlay").classList.remove("show")}
+function closeOverlays(){
+ document.querySelectorAll(".overlay").forEach(x=>x.classList.remove("show"));
+}
+updateCoins();
 </script>
 </body>
 </html>
